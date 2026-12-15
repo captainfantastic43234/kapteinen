@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Kapteinen delekort</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@500;600;700&display=swap">
+<style>
+/* Bilde i 1200 x 675 (16:9), som X viser i full størrelse */
+html,body{margin:0;background:#0a5a32}
+*{box-sizing:border-box}
+.card{width:1200px;height:675px;position:relative;overflow:hidden;color:#fff;font-family:Inter,sans-serif;
+ background:repeating-linear-gradient(90deg,#0a5a32 0 9%,#0e6a3b 9% 18%);padding:44px 56px;display:grid;grid-template-rows:auto 1fr auto;gap:22px}
+.card svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.card>*{position:relative}
+h1,.n,.x,.brand,.fx b{font-family:"Barlow Condensed",sans-serif;font-weight:800;margin:0;line-height:1}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+h1{font-size:76px}
+h1 span{color:#ffd400}
+.brand{font-size:34px;display:flex;align-items:center;gap:12px}
+.brand i{display:inline-grid;place-items:center;width:44px;height:28px;border-radius:6px;background:#ffd400;color:#111;font-style:normal;font-size:20px;transform:rotate(-6deg)}
+.main{display:grid;grid-template-columns:1fr 330px;gap:26px;min-height:0}
+.caps{display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
+.cap{display:grid;grid-template-columns:44px 92px 1fr auto;align-items:center;gap:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:10px 24px}
+.cap.best{background:#fff;color:#0a5a32;border:4px solid #ffd400}
+.rank{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:48px;opacity:.55}
+.cap svg{width:92px;height:92px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.n{font-size:50px}
+.m{font-size:20px;opacity:.9;margin-top:4px}
+.x{font-size:68px;text-align:right}
+.x small{display:block;font-family:Inter,sans-serif;font-size:16px;font-weight:600;opacity:.8}
+.cap.best .x{color:#0a7a3e}
+.side{background:#ffd400;color:#141400;border-radius:18px;padding:22px 24px;display:grid;align-content:start;gap:12px}
+.side h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:34px;margin:0 0 4px}
+.fx{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;background:#fff;border-radius:12px;padding:10px 14px}
+.fx .dot{grid-row:span 2;width:22px;height:22px;border-radius:50%;border:5px solid}
+.fx b{font-size:30px}
+.fx span{font-size:15px;color:#4b6254}
+.foot{display:flex;justify-content:space-between;font-size:20px;font-weight:600;color:#d7efdf}
+.foot b{color:#fff}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <svg class="lines" viewBox="0 0 1200 675" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3">
+      <rect x="20" y="20" width="1160" height="635"/><line x1="600" y1="20" x2="600" y2="655"/><circle cx="600" cy="337" r="100"/>
+      <rect x="20" y="170" width="170" height="335"/><rect x="1010" y="170" width="170" height="335"/>
+    </g>
+  </svg>
+  <div class="head">
+    <h1 id="h1">Kapteinsvalg</h1>
+    <div class="brand"><i>C</i>Kapteinen</div>
+  </div>
+  <div class="main">
+    <div class="caps" id="caps"></div>
+    <div class="side"><h2>Lettest program</h2><div id="fx" style="display:grid;gap:10px"></div></div>
+  </div>
+  <div class="foot"><span>Forventede poeng som kaptein fra modellen</span><b>captainfantastic43234.github.io/kapteinen</b></div>
+</div>
+<script>
+{
+const KIT={ARS:['#ef0107','#ffffff'],AVL:['#670e36','#95bfe5'],BOU:['#da291c','#111111'],BRE:['#e30613','#ffffff'],BHA:['#0057b8','#ffffff'],CHE:['#034694','#ffffff'],COV:['#5bb6e8','#ffffff'],CRY:['#1b458f','#c4122e'],EVE:['#003399','#ffffff'],FUL:['#ffffff','#111111'],HUL:['#f5a12d','#111111'],IPS:['#3a64a3','#ffffff'],LEE:['#ffffff','#1d428a'],LIV:['#c8102e','#ffffff'],MCI:['#6cabdd','#ffffff'],MUN:['#da291c','#ffffff'],NEW:['#241f20','#ffffff'],NFO:['#dd0000','#ffffff'],TOT:['#ffffff','#132257'],SUN:['#eb172b','#ffffff']};
+const kit=t=>KIT[t]||['#ffffff','#0a5a32'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1=n=>(+n).toFixed(1).replace('.',',');
+const shirt=(t,cap)=>{const[c1,c2]=kit(t);return `<svg viewBox="0 0 64 64"><path d="M20 8l-14 8 6 12 6-3v31h28V25l6 3 6-12-14-8c-2 5-6 7-12 7s-10-2-12-7z" fill="${c1}" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M20 8c2 5 6 7 12 7s10-2 12-7l-3-1.5c-2 4-5 5.5-9 5.5s-7-1.5-9-5.5z" fill="${c2}"/><path d="M6 16l3.5 7 6-3-3.5-7z" fill="${c2}" opacity=".9"/><path d="M58 16l-3.5 7-6-3 3.5-7z" fill="${c2}" opacity=".9"/>${cap?'<path d="M8.6 21.2l6.4-3.2 1.6 3.2-6.4 3.2z" fill="#ffd400" stroke="#111" stroke-width=".8"/>':''}<text x="32" y="44" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="16" fill="${c2}">${esc(t)}</text></svg>`};
+fetch('data/pl.json').then(r=>r.json()).then(D=>{
+  document.getElementById('h1').innerHTML=`Kapteinsvalg <span>runde ${D.gws[0]}</span>`;
+  const opp=p=>{const c=D.fixtures.find(r=>r.team===p.t)?.cells[0]||[];return c.map(m=>`${m.o} (${m.h?'H':'B'})`).join(' + ')};
+  const top=D.players.filter(p=>p.chance>=75).sort((a,b)=>b.next-a.next).slice(0,3);
+  document.getElementById('caps').innerHTML=top.map((p,i)=>`<div class="cap${i?'':' best'}"><span class="rank">${i+1}</span>${shirt(p.t,i===0)}<div><div class="n">${esc(p.n)}</div><div class="m">mot ${esc(opp(p))} · eid av ${f1(p.own)} %</div></div><div class="x">${f1(p.next*2)}<small>xP som kaptein</small></div></div>`).join('');
+  document.getElementById('fx').innerHTML=D.fixtures.slice(0,4).map(r=>{const[c1,c2]=kit(r.team);const nx=r.cells.slice(0,3).map(c=>c.map(m=>m.o).join('+')).filter(Boolean).join(', ');return `<div class="fx"><i class="dot" style="background:${c1};border-color:${c2}"></i><b>${esc(r.name)}</b><span>${esc(nx)}</span></div>`}).join('');
+});
+}
+</script>
+</body>
+</html>

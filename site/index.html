@@ -4,131 +4,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kapteinen fantasy-verktøy</title>
-<meta name="claude:search" content="Fantasy football-verktøy for Premier League med kapteinsforslag, poengprognoser for de neste seks rundene, kampprogram fargekodet etter vanskelighetsgrad og en søkbar spillertabell. Grønn fotballbane-stil med gult kapteinsbind som aksent. Ligner FPL-analyseverktøy og fantasy-planleggere.">
+<meta name="claude:search" content="Fantasy Premier League-verktøy med kapteinsforslag, nedtelling til fristen, ukens tips, poengprognoser for de neste seks rundene, fargekodet kampprogram og en søkbar spillertabell. Fargerik fotballbane-stil med drakter i lagenes farger og gult kapteinsbind som aksent. Ligner FPL-analyseverktøy og fantasy-planleggere.">
+<meta name="description" content="Kapteinsforslag, kampprogram og poengprognoser for Fantasy Premier League, oppdatert hver 3. time.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#07150d);--ink:light-dark(#0c1f14,#e9f3ec);--mut:light-dark(#4d6356,#9db5a5);
---line:light-dark(#dbe6de,#1d3427);--soft:light-dark(#eef5f0,#0d2216);
---pitch:#0b4a2b;--pitch2:#0f5a35;--chalk:#ffffff;--arm:#ffd400;
---d1:#178a48;--d2:#7cc48f;--d3:light-dark(#e4ebe5,#2a3d31);--d4:#f2a196;--d5:#cf3e35}
+--bg:light-dark(#ffffff,#07150d);--ink:light-dark(#0c1f14,#eaf4ed);--mut:light-dark(#4b6254,#a3baab);
+--line:light-dark(#dfe9e2,#1d3427);--soft:light-dark(#eff7f1,#0d2216);--card:light-dark(#ffffff,#10281a);
+--pitch:#0a5a32;--pitch2:#0d6b3c;--chalk:#ffffff;--arm:#ffd400;--hot:#ff5a36;--sky:#2f8cff;
+--d1:#10964a;--d2:#7fd197;--d3:light-dark(#e6ece7,#2a3d31);--d4:#ffa08f;--d5:#e2382c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:clamp(30px,3.6vw,40px)}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .scroll{overflow-x:auto}
 button,select,input{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--arm);outline-offset:2px}
 
-/* Toppfelt: banen */
-header{background:var(--pitch);color:var(--chalk);position:relative;overflow:hidden}
+/* Toppfelt: banen med klippede striper */
+header{color:var(--chalk);position:relative;overflow:hidden;
+ background:repeating-linear-gradient(90deg,#0a5a32 0 9%,#0e6a3b 9% 18%)}
 header svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 header .wrap{position:relative}
-.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:28px}
-.brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;display:flex;gap:10px;align-items:center}
-.brand i{display:inline-block;width:30px;height:20px;border-radius:4px;background:var(--arm);color:#111;font-style:normal;font-size:15px;text-align:center;line-height:20px}
-.seg{display:flex;background:rgba(0,0,0,.25);border-radius:999px;padding:4px}
-.seg button{border:0;background:none;color:var(--chalk);padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer;font-weight:600}
-.seg button[aria-pressed=true]{background:var(--chalk);color:var(--pitch)}
-.lead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-bottom:24px}
-.lead p{margin:0;color:#cfe6d6}
+.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin-bottom:26px}
+.brand{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:28px;display:flex;gap:10px;align-items:center}
+.brand i{display:inline-grid;place-items:center;width:34px;height:22px;border-radius:5px;background:var(--arm);color:#111;font-style:normal;font-size:16px;transform:rotate(-6deg)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:15px;background:rgba(0,0,0,.28)}
+.pill.clock{background:var(--arm);color:#111}
+.pill.clock.urgent{background:var(--hot);color:#fff}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:currentColor;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.lead{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;margin-bottom:22px}
+.lead p{margin:0;color:#d7efdf;font-size:17px}
 .caps{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 @media(min-width:560px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1100px){.caps{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.cap{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}
-.cap.best{background:var(--chalk);color:var(--pitch);border-color:var(--chalk)}
-.shirt{grid-row:span 3;width:64px;height:64px}
-.cap .nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:28px;line-height:1}
-.cap .meta{font-size:14px;opacity:.85}
-.cap .xp{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:40px;line-height:1}
+.cap{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;transition:transform .2s,box-shadow .2s;animation:rise .5s ease-out}
+.cap:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+@keyframes rise{from{transform:translateY(14px)}}
+.cap.best{background:var(--chalk);color:var(--pitch);border:3px solid var(--arm);box-shadow:0 0 0 6px rgba(255,212,0,.25)}
+.shirt{grid-row:span 3;width:68px;height:68px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.cap .nm{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:30px;line-height:1}
+.cap .meta{font-size:14px;opacity:.9}
+.cap .xp{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;line-height:1}
+.cap.best .xp{color:#0a7a3e}
 .cap .xp small{font-family:Inter,sans-serif;font-size:13px;font-weight:500;opacity:.8;margin-left:6px}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--arm);color:#111;margin-right:6px}
-.cap.best .tag{background:var(--pitch);color:var(--arm)}
-.sub{margin-top:14px;font-size:14px;color:#cfe6d6}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--arm);color:#111;margin-right:6px}
+.tag.diff{background:var(--sky);color:#fff}
+.sub{margin:16px 0 0;font-size:14px;color:#d7efdf;max-width:80ch}
+
+/* Ukens tips: kapteinsbind-gult felt */
+.tips{background:var(--arm);color:#141400}
+.tips h2{margin-bottom:18px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:560px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tip{background:#fff;color:#0c1f14;border-radius:16px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;transition:transform .2s}
+.tip:hover{transform:rotate(-1deg) scale(1.02)}
+.tip .ic{grid-row:span 3;width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+.tip .ic svg{width:28px;height:28px}
+.tip .k{font-size:13px;font-weight:700;color:#4b6254}
+.tip .v{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:28px;line-height:1.05}
+.tip .s{font-size:14px;color:#4b6254}
 
 /* Kampprogram */
-.sec-head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
-.sec-head p{margin:0;color:var(--mut);max-width:60ch}
-.fdr{border-collapse:separate;border-spacing:4px;width:100%;min-width:560px}
+.sec-head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.sec-head p{margin:0;color:var(--mut);max-width:62ch}
+.fdr{border-collapse:separate;border-spacing:4px;width:100%;min-width:600px}
 .fdr th{font-size:13px;color:var(--mut);font-weight:600;text-align:center}
 .fdr th:first-child{text-align:left}
-.fdr td{border-radius:6px;text-align:center;font-size:13px;font-weight:600;padding:8px 4px;line-height:1.2}
-.fdr td.tm{text-align:left;font-family:"Barlow Condensed",sans-serif;font-size:18px;padding-left:2px}
-.fdr td.sc{font-weight:500;color:var(--mut)}
+.fdr td{border-radius:8px;text-align:center;font-size:13px;font-weight:700;padding:9px 4px;line-height:1.2}
+.fdr td.tm{text-align:left;padding-left:2px}
+.fdr td.tm span{display:inline-flex;align-items:center;gap:8px;font-family:"Barlow Condensed",sans-serif;font-size:19px}
+.fdr td.sc{font-weight:600;color:var(--mut)}
 .d1{background:var(--d1);color:#fff}.d2{background:var(--d2);color:#06210f}.d3{background:var(--d3)}.d4{background:var(--d4);color:#3a0b06}.d5{background:var(--d5);color:#fff}
 .fdr td.blank{background:var(--soft);color:var(--mut)}
 .legend{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
-.legend span{width:22px;height:14px;border-radius:3px;display:inline-block}
+.legend span{width:24px;height:14px;border-radius:4px;display:inline-block}
+.kit{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;border:3px solid}
 
 /* Spillere */
 .alt{background:var(--soft)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
-.filters input,.filters select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px}
+.filters input,.filters select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px}
 #q{flex:1 1 200px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chips button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
-.chips button[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.chips button{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.chips button[aria-pressed=true]{color:#fff;border-color:transparent;background:var(--c,var(--pitch))}
 .price{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
 .price input{min-height:auto;padding:0;accent-color:var(--pitch);width:130px}
-table.pl{width:100%;border-collapse:collapse;background:var(--bg);border-radius:12px;overflow:hidden}
+table.pl{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
 .pl th{text-align:right;font-size:13px;color:var(--mut);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .pl th:first-child,.pl td:first-child{text-align:left}
 .pl td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl tbody tr:hover{background:light-dark(#f6fbf7,#132e1f)}
 .pl td:first-child{white-space:normal}
-.pl .who b{display:block;font-weight:600}
-.pl .who span{font-size:13px;color:var(--mut)}
-.pl .hot{font-weight:700}
-.pos{display:inline-block;width:38px;text-align:center;font-size:12px;font-weight:700;border-radius:4px;padding:1px 0;margin-right:6px;color:#fff}
-.p1{background:#b7791f}.p2{background:#1e6fd0}.p3{background:#178a48}.p4{background:#c2362c}
-.bars{display:inline-flex;gap:2px;align-items:flex-end;height:26px;vertical-align:middle}
-.bars i{width:7px;background:var(--pitch2);border-radius:2px 2px 0 0;display:block}
-:root[data-theme=dark] .bars i{background:var(--d2)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bars i{background:var(--d2)}}
-.flag{color:var(--d5);font-weight:700;margin-left:4px}
-.more{margin-top:14px;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.pl .who b{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600}
+.pl .who span.t{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.pl .hot{font-weight:800;font-size:17px;color:light-dark(#0a7a3e,#7fd197)}
+.pos{display:inline-block;width:40px;text-align:center;font-size:12px;font-weight:800;border-radius:5px;padding:1px 0;color:#fff}
+.p1{background:#e39b14}.p2{background:#2f8cff}.p3{background:#10964a}.p4{background:#e2382c}
+.bars{display:inline-flex;gap:3px;align-items:flex-end;height:28px;vertical-align:middle}
+.bars i{width:8px;border-radius:3px 3px 0 0;display:block}
+.flag{color:#fff;background:var(--d5);font-size:12px;font-weight:700;border-radius:5px;padding:0 6px}
+.more{margin-top:14px;min-height:44px;padding:0 20px;border-radius:10px;border:0;background:var(--pitch);color:#fff;cursor:pointer;font-weight:700}
 .count{font-size:14px;color:var(--mut);margin-left:auto}
-.note{background:var(--soft);border-radius:12px;padding:18px;color:var(--mut)}
 
-footer{background:var(--pitch);color:#cfe6d6;font-size:14px}
-footer h3{color:#fff;font-size:22px;margin-bottom:8px}
+footer{background:var(--pitch);color:#d7efdf;font-size:14px}
+footer h3{color:#fff;font-size:24px;margin-bottom:8px}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
 footer p{margin:0 0 8px;max-width:62ch}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band">
   <svg class="lines" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g fill="none" stroke="rgba(255,255,255,.13)" stroke-width="3">
+    <g fill="none" stroke="rgba(255,255,255,.16)" stroke-width="3">
       <rect x="40" y="30" width="1120" height="540"/>
       <line x1="600" y1="30" x2="600" y2="570"/>
-      <circle cx="600" cy="300" r="90"/>
+      <circle cx="600" cy="300" r="90"/><circle cx="600" cy="300" r="4" fill="rgba(255,255,255,.3)"/>
       <rect x="40" y="150" width="160" height="300"/><rect x="40" y="225" width="55" height="150"/>
       <rect x="1000" y="150" width="160" height="300"/><rect x="1105" y="225" width="55" height="150"/>
-      <path d="M200 240a75 75 0 0 1 0 120M1000 240a75 75 0 0 0 0 120"/>
+      <path d="M200 240a75 75 0 0 1 0 120M1000 240a75 75 0 0 0 0 120M40 50a20 20 0 0 0 20-20M1140 30a20 20 0 0 0 20 20M40 550a20 20 0 0 1 20 20M1140 570a20 20 0 0 1 20-20"/>
     </g>
-    <g fill="rgba(255,255,255,.035)"><rect x="40" y="30" width="140" height="540"/><rect x="320" y="30" width="140" height="540"/><rect x="600" y="30" width="140" height="540"/><rect x="880" y="30" width="140" height="540"/></g>
   </svg>
   <div class="wrap">
     <div class="top">
       <div class="brand"><i>C</i>Kapteinen</div>
-      <div class="seg"><span style="padding:10px 18px;font-weight:600">Premier League</span></div>
+      <div class="pills">
+        <span class="pill">Premier League</span>
+        <span class="pill clock" id="clock"><span class="dot"></span><span id="clockt">Laster …</span></span>
+      </div>
     </div>
     <div class="lead">
       <h1 id="h1">Kapteinsvalg</h1>
       <p id="dl">Laster data …</p>
     </div>
     <div class="caps" id="caps"></div>
-    <p class="sub" id="capsub"></p>
+    <p class="sub">Kapteinen får dobbelt poeng. Tallet er forventede poeng som kaptein. Blå merkelapp betyr at under 10 % eier spilleren, så et treff der gir mest fordel på rangeringen.</p>
   </div>
 </header>
+
+<section class="band tips" id="tips">
+  <div class="wrap">
+    <h2 id="tipsh">Ukens tips</h2>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
 
 <section class="band" id="kampprogram">
   <div class="wrap">
@@ -136,22 +167,22 @@ footer p{margin:0 0 8px;max-width:62ch}
       <h2>Kampprogram</h2>
       <div class="legend">Lett <span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span><span class="d5"></span> Tungt</div>
     </div>
-    <p style="margin:-8px 0 16px;color:var(--mut)">Lagene er sortert etter forventet målforskjell de neste rundene. Fargene bygger på modellens lagstyrke, ikke den offisielle vanskelighetsskalaen. H = hjemme, B = borte.</p>
+    <p style="margin:0 0 16px;color:var(--mut)">Lagene med lettest program står øverst. Fargene bygger på modellens lagstyrke. H = hjemme, B = borte.</p>
     <div id="fdr"></div>
   </div>
 </section>
 
 <section class="band alt" id="spillere">
   <div class="wrap">
-    <div class="sec-head"><h2>Spillere</h2><p id="tabnote">xP = forventede poeng. Neste = neste runde, Sum = summen for rundene i kampprogrammet.</p></div>
+    <div class="sec-head"><h2>Spillere</h2><p id="tabnote">xP = forventede poeng.</p></div>
     <div class="filters">
       <input id="q" type="search" placeholder="Søk spiller eller lag" aria-label="Søk spiller eller lag">
       <div class="chips" role="group" aria-label="Posisjon">
         <button id="p0" data-p="0" aria-pressed="true">Alle</button>
-        <button id="p1" data-p="1" aria-pressed="false">Keeper</button>
-        <button id="p2" data-p="2" aria-pressed="false">Forsvar</button>
-        <button id="p3" data-p="3" aria-pressed="false">Midtbane</button>
-        <button id="p4" data-p="4" aria-pressed="false">Angrep</button>
+        <button id="p1" data-p="1" aria-pressed="false" style="--c:#e39b14">Keeper</button>
+        <button id="p2" data-p="2" aria-pressed="false" style="--c:#2f8cff">Forsvar</button>
+        <button id="p3" data-p="3" aria-pressed="false" style="--c:#10964a">Midtbane</button>
+        <button id="p4" data-p="4" aria-pressed="false" style="--c:#e2382c">Angrep</button>
       </div>
       <select id="team" aria-label="Lag"></select>
       <label class="price">Maks pris <input id="maxp" type="range" min="4" max="16" step="0.5"> <b id="maxpv"></b></label>
@@ -167,143 +198,150 @@ footer p{margin:0 0 8px;max-width:62ch}
     <div>
       <h3>Slik regnes prognosene</h3>
       <p>Hvert lag får en angreps- og forsvarsstyrke ut fra mål og xG, med mest vekt på de siste kampene og justert for hvor sterke motstanderne var. Det gir forventede mål for og mot i hver kamp.</p>
-      <p>Spilletid anslås fra de siste kampene, fordi rotasjon og skader betyr mest for poengene. Deretter regnes poeng etter fantasy-reglene: mål og målgivende (fra xG, xA og faktiske tall), nullere, innslupne mål, redninger, bonus, defensive bidrag og kort. Til slutt kalibreres tallene per posisjon mot hvordan modellen faktisk har truffet.</p>
+      <p>Spilletid anslås fra de siste kampene, fordi rotasjon og skader betyr mest for poengene. Deretter regnes poeng etter fantasy-reglene: mål og målgivende, nullere, innslupne mål, redninger, bonus, defensive bidrag og kort. Til slutt kalibreres tallene per posisjon mot hvordan modellen faktisk har truffet.</p>
     </div>
     <div>
       <h3>Testet på ekte runder</h3>
       <p id="test"></p>
       <p id="upd"></p>
-      <p>Data fra de offisielle fantasy-spillenes åpne API. Kapteinen er ikke tilknyttet Premier League. Prognoser er anslag, ikke garantier.</p>
+      <p>Data fra Fantasy Premier Leagues åpne API, oppdatert hver 3. time. Kapteinen er ikke tilknyttet Premier League. Prognoser er anslag, ikke garantier.</p>
     </div>
   </div>
 </footer>
 
 <script>
 {
-const S={lg:'pl',pos:0,team:'',q:'',max:16,sort:'xpt',shown:40};
-const cache={};
+const S={pos:0,team:'',q:'',max:16,sort:'xpt',shown:40};
+let D=null;
 const POS={1:'KEEP',2:'FOR',3:'MID',4:'ANG'};
+// Draktfarger: [hoveddel, detalj]
+const KIT={ARS:['#ef0107','#ffffff'],AVL:['#670e36','#95bfe5'],BOU:['#da291c','#111111'],BRE:['#e30613','#ffffff'],BHA:['#0057b8','#ffffff'],CHE:['#034694','#ffffff'],COV:['#5bb6e8','#ffffff'],CRY:['#1b458f','#c4122e'],EVE:['#003399','#ffffff'],FUL:['#ffffff','#111111'],HUL:['#f5a12d','#111111'],IPS:['#3a64a3','#ffffff'],LEE:['#ffffff','#1d428a'],LIV:['#c8102e','#ffffff'],MCI:['#6cabdd','#ffffff'],MUN:['#da291c','#ffffff'],NEW:['#241f20','#ffffff'],NFO:['#dd0000','#ffffff'],TOT:['#ffffff','#132257'],SUN:['#eb172b','#ffffff'],WHU:['#7a263a','#1bb1e7'],WOL:['#fdb913','#231f20'],BUR:['#6c1d45','#99d6ea'],LUT:['#f78f1e','#002d62'],SHU:['#ee2737','#ffffff'],SOU:['#d71920','#ffffff'],LEI:['#003090','#fdbe11'],NOR:['#fff200','#00a650'],WAT:['#fbee23','#ed2127'],MID:['#e21a23','#ffffff']};
+const kit=t=>KIT[t]||['#ffffff','#0a5a32'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f1=n=>(+n).toFixed(1).replace('.',',');
 const $=id=>document.getElementById(id);
 try{Object.assign(S,JSON.parse(localStorage.getItem('kapteinen')||'{}'));S.shown=40}catch(e){}
-const save=()=>{try{localStorage.setItem('kapteinen',JSON.stringify({lg:S.lg,pos:S.pos,sort:S.sort}))}catch(e){}};
-S.lg='pl';
+const save=()=>{try{localStorage.setItem('kapteinen',JSON.stringify({pos:S.pos,sort:S.sort}))}catch(e){}};
 
-const shirt=(c1,c2)=>`<svg class="shirt" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8l-14 8 6 12 6-3v31h28V25l6 3 6-12-14-8c-2 5-6 7-12 7s-10-2-12-7z" fill="${c1}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><path d="M18 34h28v6H18z" fill="${c2}"/><text x="32" y="31" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="11" fill="${c2}">C</text></svg>`;
+// Drakt i lagets farger; kapteinen får gult bind på armen
+const shirt=(t,cap)=>{const[c1,c2]=kit(t);return `<svg class="shirt" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8l-14 8 6 12 6-3v31h28V25l6 3 6-12-14-8c-2 5-6 7-12 7s-10-2-12-7z" fill="${c1}" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M20 8c2 5 6 7 12 7s10-2 12-7l-3-1.5c-2 4-5 5.5-9 5.5s-7-1.5-9-5.5z" fill="${c2}"/><path d="M6 16l3.5 7 6-3-3.5-7z" fill="${c2}" opacity=".9"/><path d="M58 16l-3.5 7-6-3 3.5-7z" fill="${c2}" opacity=".9"/>${cap?'<path d="M8.6 21.2l6.4-3.2 1.6 3.2-6.4 3.2z" fill="#ffd400" stroke="#111" stroke-width=".8"/>':''}<text x="32" y="44" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="16" fill="${c2}">${esc(t)}</text></svg>`};
+const dot=t=>{const[c1,c2]=kit(t);return `<i class="kit" style="background:${c1};border-color:${c2}"></i>`};
 
-function fmtDeadline(iso){
-  if(!iso)return '';
-  const d=new Date(iso);
-  return d.toLocaleString('no-NO',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+const ICON={
+  buy:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+  diff:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  fire:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>'
+};
+
+function opp(p,i){
+  const row=D.fixtures.find(r=>r.team===p.t);
+  const c=row?.cells[i]||[];
+  return c.length?c.map(m=>`${m.o} (${m.h?'H':'B'})`).join(' + '):'ingen kamp';
 }
 
-async function load(lg){
-  if(cache[lg])return cache[lg];
-  $('dl').textContent='Laster data …';
-  const r=await fetch(`data/${lg}.json`);
-  if(!r.ok)throw new Error('Fant ikke data');
-  return cache[lg]=await r.json();
+function tick(){
+  if(!D||!D.deadline){$('clockt').textContent='Ingen frist';return}
+  const ms=new Date(D.deadline)-Date.now();
+  if(ms<=0){$('clockt').textContent=`Runde ${D.gws[0]} er i gang`;$('clock').classList.remove('urgent');return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  $('clockt').textContent='Frist om '+(d?`${d} d `:'')+`${h} t ${m} min`;
+  $('clock').classList.toggle('urgent',ms<864e5);
 }
 
-function opp(d,p,gwIndex){
-  const row=d.fixtures.find(r=>r.team===p.t);
-  const c=row?.cells[gwIndex]||[];
-  return c.length?c.map(m=>`${m.o} (${m.h?'H':'B'})`).join(' + '):'Ingen kamp';
-}
-
-function renderCaps(d){
-  const ps=d.players;
-  if(d.season_over){
-    $('h1').textContent=`${d.name}: sesongens beste`;
-    $('dl').textContent='Sesongen er ferdig. Prognosene starter når neste sesong åpner.';
-    const top=[...ps].sort((a,b)=>b.pts-a.pts).slice(0,4);
-    $('caps').innerHTML=top.map((p,i)=>`<div class="cap${i?'':' best'}">${shirt(i?'#ffffff':'#0b4a2b',i?'#0b4a2b':'#ffd400')}<div class="nm">${esc(p.n)}</div><div class="meta">${esc(p.t)} · ${POS[p.pos]} · ${f1(p.price)} mill.</div><div class="xp">${p.pts}<small>poeng totalt</small></div></div>`).join('');
-    $('capsub').textContent='';
-    return;
-  }
-  const gw=d.gws[0];
+function renderCaps(){
+  const gw=D.gws[0];
   $('h1').textContent=`Kapteinsvalg runde ${gw}`;
-  $('dl').textContent=`Frist ${fmtDeadline(d.deadline)}`;
-  const avail=ps.filter(p=>p.chance>=75);
-  const top=[...avail].sort((a,b)=>b.next-a.next);
+  $('dl').textContent='Frist '+new Date(D.deadline).toLocaleString('no-NO',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  const top=D.players.filter(p=>p.chance>=75).sort((a,b)=>b.next-a.next);
   const picks=top.slice(0,3);
   const diff=top.find(p=>p.own<10&&!picks.includes(p));
   if(diff)picks.push(diff);
   $('caps').innerHTML=picks.map((p,i)=>{
-    const tags=[i===0?'Beste valg':'',p.own<10?'Differensial':''].filter(Boolean).map(t=>`<span class="tag">${t}</span>`).join('');
-    return `<div class="cap${i?'':' best'}">${shirt(i?'#ffffff':'#0b4a2b',i?'#0b4a2b':'#ffd400')}<div class="nm">${esc(p.n)}</div><div class="meta">${esc(p.t)} mot ${esc(opp(d,p,0))} · eid av ${f1(p.own)} %</div><div class="xp">${f1(p.next*2)}<small>xP som kaptein</small></div>${tags?`<div style="grid-column:2">${tags}</div>`:''}</div>`;
+    const tags=(i===0?'<span class="tag">Beste valg</span>':'')+(p.own<10?'<span class="tag diff">Differensial</span>':'');
+    return `<div class="cap${i?'':' best'}">${shirt(p.t,i===0)}<div class="nm">${esc(p.n)}</div><div class="meta">mot ${esc(opp(p,0))} · eid av ${f1(p.own)} %</div><div class="xp">${f1(p.next*2)}<small>xP som kaptein</small></div>${tags?`<div style="grid-column:2">${tags}</div>`:''}</div>`;
   }).join('');
-  $('capsub').textContent='Kapteinen får dobbelt poeng. Differensial betyr at under 10 % av managerne eier spilleren, så et godt valg her gir mest fordel på rangeringen.';
 }
 
-function renderFdr(d){
-  if(d.season_over||!d.gws.length){
-    $('fdr').innerHTML=`<div class="note">Ingen kommende kamper i ${esc(d.name)} ennå. Kampprogrammet vises så snart terminlisten for neste sesong er publisert.</div>`;
-    return;
-  }
-  const head=`<tr><th>Lag</th>${d.gws.map(g=>`<th>R${g}</th>`).join('')}<th>Score</th></tr>`;
-  const rows=d.fixtures.map(r=>`<tr><td class="tm">${esc(r.team)}</td>${r.cells.map(c=>c.length?`<td class="d${Math.round(c.reduce((s,m)=>s+m.d,0)/c.length)}" title="${esc(c.map(m=>`${m.o}: ${m.xg} mål for, ${m.xga} mot`).join(' / '))}">${c.map(m=>`${esc(m.o)}&nbsp;(${m.h?'H':'B'})`).join('<br>')}</td>`:'<td class="blank">–</td>').join('')}<td class="sc">${r.score>0?'+':''}${f1(r.score)}</td></tr>`).join('');
+function renderTips(){
+  const ok=D.players.filter(p=>p.chance>=75&&p.min>0);
+  const best=(arr,f)=>arr.reduce((a,b)=>f(b)>f(a)?b:a,arr[0]);
+  const buy=best(ok.filter(p=>p.price<=6.5),p=>p.xpt/p.price);
+  const diff=best(ok.filter(p=>p.own<5),p=>p.xpt);
+  const form=best(ok,p=>p.form);
+  const fx=D.fixtures[0];
+  const fxo=fx.cells.slice(0,3).map(c=>c.map(m=>m.o).join('+')).filter(Boolean).join(', ');
+  const T=[
+    {c:'#10964a',i:'buy',k:'Beste kjøp under 6,5',v:buy&&buy.n,s:buy&&`${buy.t} · ${f1(buy.price)} mill. · ${f1(buy.xpt)} xP neste ${D.gws.length} runder`},
+    {c:'#2f8cff',i:'diff',k:'Differensial under 5 % eid',v:diff&&diff.n,s:diff&&`${diff.t} · eid av ${f1(diff.own)} % · ${f1(diff.xpt)} xP`},
+    {c:'#e2382c',i:'fire',k:'Mest i form',v:form&&form.n,s:form&&`${form.t} · ${f1(form.form)} poeng per kamp siste 30 dager`},
+    {c:'#7a3cff',i:'cal',k:'Lettest kampprogram',v:fx&&fx.name,s:fx&&`Neste tre: ${fxo}`},
+  ];
+  $('tipsh').textContent=`Ukens tips før runde ${D.gws[0]}`;
+  $('tgrid').innerHTML=T.filter(t=>t.v).map(t=>`<div class="tip"><span class="ic" style="background:${t.c}">${ICON[t.i]}</span><span class="k">${t.k}</span><span class="v">${esc(t.v)}</span><span class="s">${esc(t.s)}</span></div>`).join('');
+}
+
+function renderFdr(){
+  const head=`<tr><th>Lag</th>${D.gws.map(g=>`<th>R${g}</th>`).join('')}<th>Score</th></tr>`;
+  const rows=D.fixtures.map(r=>`<tr><td class="tm"><span>${dot(r.team)}${esc(r.team)}</span></td>${r.cells.map(c=>c.length?`<td class="d${Math.round(c.reduce((s,m)=>s+m.d,0)/c.length)}" title="${esc(c.map(m=>`${m.o}: ${m.xg} mål for, ${m.xga} mot`).join(' / '))}">${c.map(m=>`${esc(m.o)}&nbsp;(${m.h?'H':'B'})`).join('<br>')}</td>`:'<td class="blank">–</td>').join('')}<td class="sc">${r.score>0?'+':''}${f1(r.score)}</td></tr>`).join('');
   $('fdr').innerHTML=`<div class="scroll"><table class="fdr">${head}${rows}</table></div>`;
 }
 
-function sortOpts(d){
-  const o=d.season_over?[['pts','Poeng totalt'],['ppg','Poeng per kamp'],['form','Form'],['own','Eierskap'],['price','Pris'],['val','Poeng per million']]
-    :[['xpt','xP sum'],['next','xP neste runde'],['val','xP per million'],['pts','Poeng totalt'],['form','Form'],['own','Eierskap'],['price','Pris']];
-  if(!o.some(x=>x[0]===S.sort))S.sort=o[0][0];
+function sortOpts(){
+  const o=[['xpt','xP sum'],['next','xP neste runde'],['val','xP per million'],['pts','Poeng totalt'],['form','Form'],['own','Eierskap'],['price','Pris']];
+  if(!o.some(x=>x[0]===S.sort))S.sort='xpt';
   $('sort').innerHTML=o.map(([k,t])=>`<option value="${k}"${k===S.sort?' selected':''}>Sorter: ${t}</option>`).join('');
-  const teams=[...new Set(d.players.map(p=>p.t))].sort();
+  const teams=[...new Set(D.players.map(p=>p.t))].sort();
   $('team').innerHTML=`<option value="">Alle lag</option>`+teams.map(t=>`<option${t===S.team?' selected':''}>${esc(t)}</option>`).join('');
-  const mx=Math.ceil(Math.max(...d.players.map(p=>p.price)));
+  const mx=Math.ceil(Math.max(...D.players.map(p=>p.price)));
   $('maxp').max=mx; if(S.max>mx||S.max<4)S.max=mx; $('maxp').value=S.max;
 }
 
-function renderTable(d){
+const barColor=r=>`hsl(${Math.round(150-110*(1-r))} ${Math.round(55+25*r)}% ${Math.round(68-30*r)}%)`;
+
+function renderTable(){
   const q=S.q.toLowerCase();
-  const key=S.sort==='val'?(p=>(d.season_over?p.pts:p.xpt)/p.price):(p=>p[S.sort]);
-  const list=d.players.filter(p=>(!S.pos||p.pos===S.pos)&&(!S.team||p.t===S.team)&&p.price<=S.max&&(!q||p.n.toLowerCase().includes(q)||p.full.toLowerCase().includes(q)||p.t.toLowerCase().includes(q)))
+  const key=S.sort==='val'?(p=>p.xpt/p.price):(p=>p[S.sort]);
+  const list=D.players.filter(p=>(!S.pos||p.pos===S.pos)&&(!S.team||p.t===S.team)&&p.price<=S.max&&(!q||p.n.toLowerCase().includes(q)||p.full.toLowerCase().includes(q)||p.t.toLowerCase().includes(q)))
     .sort((a,b)=>key(b)-key(a));
-  const max=Math.max(1,...d.players.slice(0,30).flatMap(p=>p.xp));
-  const xg=d.has_xg;
-  const head=d.season_over
-    ?`<thead><tr><th>Spiller</th><th>Pris</th><th>Eid %</th><th>Poeng</th><th>Per kamp</th><th>Mål</th><th>Ass.</th><th>Nullere</th><th>Min.</th></tr></thead>`
-    :`<thead><tr><th>Spiller</th><th>Pris</th><th>Eid %</th><th>Poeng</th>${xg?'<th>xG</th><th>xA</th>':''}<th>60+ min</th><th>Neste</th><th>Sum</th><th>Per runde</th></tr></thead>`;
+  const max=Math.max(1,...D.players.slice(0,30).flatMap(p=>p.xp));
+  const head=`<thead><tr><th>Spiller</th><th>Pris</th><th>Eid %</th><th>Poeng</th><th>xG</th><th>xA</th><th>60+ min</th><th>Neste</th><th>Sum</th><th>Per runde</th></tr></thead>`;
   const rows=list.slice(0,S.shown).map(p=>{
     const flag=p.chance<100?`<span class="flag" title="${esc(p.news)}">${p.chance} %</span>`:'';
-    const who=`<td class="who"><b><span class="pos p${p.pos}">${POS[p.pos]}</span>${esc(p.n)}${flag}</b><span>${esc(p.t)}${p.news?' · '+esc(p.news):''}</span></td>`;
-    if(d.season_over)return `<tr>${who}<td>${f1(p.price)}</td><td>${f1(p.own)}</td><td class="hot">${p.pts}</td><td>${f1(p.ppg)}</td><td>${p.g}</td><td>${p.a}</td><td>${p.cs}</td><td>${p.min}</td></tr>`;
-    const bars=`<span class="bars" title="${p.xp.map((x,i)=>`R${d.gws[i]}: ${f1(x)}`).join(', ')}">${p.xp.map(x=>`<i style="height:${Math.max(2,Math.min(100,x/max*100))}%"></i>`).join('')}</span>`;
-    return `<tr>${who}<td>${f1(p.price)}</td><td>${f1(p.own)}</td><td>${p.pts}</td>${xg?`<td>${f1(p.xg)}</td><td>${f1(p.xa)}</td>`:''}<td>${p.p60} %</td><td>${f1(p.next)}</td><td class="hot">${f1(p.xpt)}</td><td>${bars}</td></tr>`;
+    const who=`<td class="who"><b><span class="pos p${p.pos}">${POS[p.pos]}</span>${esc(p.n)}${flag}</b><span class="t">${dot(p.t)}${esc(p.t)}${p.news?' · '+esc(p.news):''}</span></td>`;
+    const bars=`<span class="bars" title="${p.xp.map((x,i)=>`R${D.gws[i]}: ${f1(x)}`).join(', ')}">${p.xp.map(x=>{const r=Math.max(0,Math.min(1,x/max));return `<i style="height:${Math.max(8,r*100)}%;background:${barColor(r)}"></i>`}).join('')}</span>`;
+    return `<tr>${who}<td>${f1(p.price)}</td><td>${f1(p.own)}</td><td>${p.pts}</td><td>${f1(p.xg)}</td><td>${f1(p.xa)}</td><td>${p.p60} %</td><td>${f1(p.next)}</td><td class="hot">${f1(p.xpt)}</td><td>${bars}</td></tr>`;
   }).join('');
   $('tbl').innerHTML=head+`<tbody>${rows||'<tr><td>Ingen spillere passer filteret.</td></tr>'}</tbody>`;
   $('count').textContent=`Viser ${Math.min(S.shown,list.length)} av ${list.length}`;
   $('more').hidden=S.shown>=list.length;
   $('maxpv').textContent=f1(S.max);
-  $('tabnote').textContent=d.season_over?'Statistikk for hele sesongen.':`xP = forventede poeng. Neste = runde ${d.gws[0]}, Sum = runde ${d.gws[0]}–${d.gws.at(-1)}.`;
+  $('tabnote').textContent=`xP = forventede poeng. Neste = runde ${D.gws[0]}, Sum = runde ${D.gws[0]}–${D.gws.at(-1)}. Høyere og grønnere søyle betyr flere poeng.`;
 }
 
-async function show(lg){
-  S.lg=lg;save();
+async function start(){
   document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===S.pos));
   try{
-    const d=await load(lg);
-    if(S.lg!==lg)return;
-    sortOpts(d);renderCaps(d);renderFdr(d);renderTable(d);
-    const t=d.test;
-    $('test').textContent=t&&t.rounds?`Modellen er testet på ${t.rounds} spilte runder i ${d.name}, der den bare fikk se kampene før hver runde. Den bommet i snitt med ${f1(t.mae)} poeng per spiller, mot ${f1(t.base_mae)} for et enkelt poengsnitt, og korrelasjonen med faktiske poeng var ${f1(t.corr)} mot ${f1(t.base_corr)}.`:'';
-    $('upd').textContent='Sist oppdatert '+new Date(d.updated).toLocaleString('no-NO',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.';
-  }catch(e){$('dl').textContent='Kunne ikke laste data. Prøv å laste siden på nytt.'}
+    const r=await fetch('data/pl.json');
+    if(!r.ok)throw new Error('Fant ikke data');
+    D=await r.json();
+  }catch(e){$('dl').textContent='Kunne ikke laste data. Prøv å laste siden på nytt.';return}
+  if(!D.gws.length){$('h1').textContent='Ingen kommende runder';$('dl').textContent='Sesongen er ferdig.';return}
+  sortOpts();renderCaps();renderTips();renderFdr();renderTable();tick();
+  setInterval(tick,30000);
+  const t=D.test;
+  $('test').textContent=t&&t.rounds?`Modellen er testet på ${t.rounds} spilte runder, der den bare fikk se kampene før hver runde. Den bommet i snitt med ${f1(t.mae)} poeng per spiller, mot ${f1(t.base_mae)} for et enkelt poengsnitt.`:'';
+  $('upd').textContent='Sist oppdatert '+new Date(D.updated).toLocaleString('no-NO',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.';
 }
-const cur=()=>cache[S.lg];
-const re=()=>{S.shown=40;cur()&&renderTable(cur())};
+const re=()=>{S.shown=40;D&&renderTable()};
 
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{S.pos=+b.dataset.p;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));save();re()}));
 $('q').addEventListener('input',e=>{S.q=e.target.value;re()});
 $('team').addEventListener('change',e=>{S.team=e.target.value;re()});
 $('maxp').addEventListener('input',e=>{S.max=+e.target.value;re()});
 $('sort').addEventListener('change',e=>{S.sort=e.target.value;save();re()});
-$('more').addEventListener('click',()=>{S.shown+=40;renderTable(cur())});
-show(S.lg);
+$('more').addEventListener('click',()=>{S.shown+=40;renderTable()});
+start();
 }
 </script>
 </body>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1200">
@@ -51,27 +51,32 @@ h1 span{color:#ffd400}
     </g>
   </svg>
   <div class="head">
-    <h1 id="h1">Kapteinsvalg</h1>
+    <h1 id="h1">Captain picks</h1>
     <div class="brand"><i>C</i>Kapteinen</div>
   </div>
   <div class="main">
     <div class="caps" id="caps"></div>
-    <div class="side"><h2>Lettest program</h2><div id="fx" style="display:grid;gap:10px"></div></div>
+    <div class="side"><h2 id="fxh">Easiest fixtures</h2><div id="fx" style="display:grid;gap:10px"></div></div>
   </div>
-  <div class="foot"><span>Forventede poeng som kaptein fra modellen</span><b>captainfantastic43234.github.io/kapteinen</b></div>
+  <div class="foot"><span id="footl">Expected points as captain from the model</span><b>captainfantastic43234.github.io/kapteinen</b></div>
 </div>
 <script>
 {
 const KIT={ARS:['#ef0107','#ffffff'],AVL:['#670e36','#95bfe5'],BOU:['#da291c','#111111'],BRE:['#e30613','#ffffff'],BHA:['#0057b8','#ffffff'],CHE:['#034694','#ffffff'],COV:['#5bb6e8','#ffffff'],CRY:['#1b458f','#c4122e'],EVE:['#003399','#ffffff'],FUL:['#ffffff','#111111'],HUL:['#f5a12d','#111111'],IPS:['#3a64a3','#ffffff'],LEE:['#ffffff','#1d428a'],LIV:['#c8102e','#ffffff'],MCI:['#6cabdd','#ffffff'],MUN:['#da291c','#ffffff'],NEW:['#241f20','#ffffff'],NFO:['#dd0000','#ffffff'],TOT:['#ffffff','#132257'],SUN:['#eb172b','#ffffff']};
 const kit=t=>KIT[t]||['#ffffff','#0a5a32'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const f1=n=>(+n).toFixed(1).replace('.',',');
+const NO=new URLSearchParams(location.search).get('lang')==='no';
+const L=NO?{h1:g=>`Kapteinsvalg <span>runde ${g}</span>`,fx:'Lettest program',foot:'Forventede poeng som kaptein fra modellen',vs:'mot',own:o=>`eid av ${o} %`,cap:'xP som kaptein',A:'B'}
+  :{h1:g=>`Captain picks <span>GW${g}</span>`,fx:'Easiest fixtures',foot:'Expected points as captain from the model',vs:'vs',own:o=>`${o}% owned`,cap:'xP as captain',A:'A'};
+if(NO)document.documentElement.lang='no';
+document.getElementById('fxh').textContent=L.fx;document.getElementById('footl').textContent=L.foot;
+const f1=n=>{const s=(+n).toFixed(1);return NO?s.replace('.',','):s};
 const shirt=(t,cap)=>{const[c1,c2]=kit(t);return `<svg viewBox="0 0 64 64"><path d="M20 8l-14 8 6 12 6-3v31h28V25l6 3 6-12-14-8c-2 5-6 7-12 7s-10-2-12-7z" fill="${c1}" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M20 8c2 5 6 7 12 7s10-2 12-7l-3-1.5c-2 4-5 5.5-9 5.5s-7-1.5-9-5.5z" fill="${c2}"/><path d="M6 16l3.5 7 6-3-3.5-7z" fill="${c2}" opacity=".9"/><path d="M58 16l-3.5 7-6-3 3.5-7z" fill="${c2}" opacity=".9"/>${cap?'<path d="M8.6 21.2l6.4-3.2 1.6 3.2-6.4 3.2z" fill="#ffd400" stroke="#111" stroke-width=".8"/>':''}<text x="32" y="44" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="16" fill="${c2}">${esc(t)}</text></svg>`};
 fetch('data/pl.json').then(r=>r.json()).then(D=>{
-  document.getElementById('h1').innerHTML=`Kapteinsvalg <span>runde ${D.gws[0]}</span>`;
-  const opp=p=>{const c=D.fixtures.find(r=>r.team===p.t)?.cells[0]||[];return c.map(m=>`${m.o} (${m.h?'H':'B'})`).join(' + ')};
+  document.getElementById('h1').innerHTML=L.h1(D.gws[0]);
+  const opp=p=>{const c=D.fixtures.find(r=>r.team===p.t)?.cells[0]||[];return c.map(m=>`${m.o} (${m.h?'H':L.A})`).join(' + ')};
   const top=D.players.filter(p=>p.chance>=75).sort((a,b)=>b.next-a.next).slice(0,3);
-  document.getElementById('caps').innerHTML=top.map((p,i)=>`<div class="cap${i?'':' best'}"><span class="rank">${i+1}</span>${shirt(p.t,i===0)}<div><div class="n">${esc(p.n)}</div><div class="m">mot ${esc(opp(p))} · eid av ${f1(p.own)} %</div></div><div class="x">${f1(p.next*2)}<small>xP som kaptein</small></div></div>`).join('');
+  document.getElementById('caps').innerHTML=top.map((p,i)=>`<div class="cap${i?'':' best'}"><span class="rank">${i+1}</span>${shirt(p.t,i===0)}<div><div class="n">${esc(p.n)}</div><div class="m">${L.vs} ${esc(opp(p))} · ${L.own(f1(p.own))}</div></div><div class="x">${f1(p.next*2)}<small>${L.cap}</small></div></div>`).join('');
   document.getElementById('fx').innerHTML=D.fixtures.slice(0,4).map(r=>{const[c1,c2]=kit(r.team);const nx=r.cells.slice(0,3).map(c=>c.map(m=>m.o).join('+')).filter(Boolean).join(', ');return `<div class="fx"><i class="dot" style="background:${c1};border-color:${c2}"></i><b>${esc(r.name)}</b><span>${esc(nx)}</span></div>`}).join('');
 });
 }

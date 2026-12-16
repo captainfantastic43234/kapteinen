@@ -1,6 +1,6 @@
 # Kapteinen
 
-Fantasy Premier League-verktøy: kapteinsforslag, kampprogram og poengprognoser for de neste seks rundene.
+Fantasy Premier League-verktøy (engelsk og norsk): kapteinsforslag, kampprogram og poengprognoser for de neste seks rundene.
 
 - `build.py` henter data fra FPL-API-et og skriver `site/data/pl.json`
 - `model.py` er poengmodellen, `backtest.py` måler hvor godt den treffer

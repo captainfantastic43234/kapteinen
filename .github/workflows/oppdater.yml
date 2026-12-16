@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
       - name: Hent data og regn ut prognoser
         run: python build.py
+      - name: Lag påminnelseskalender
+        run: python kalender.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

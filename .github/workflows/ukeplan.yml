@@ -13,6 +13,10 @@ on:
         description: "Bare lag forhåndsvisning, ikke send"
         type: boolean
         default: false
+      test:
+        description: "Testutsending: merkes [TEST] og lagrer ingenting"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # for å lagre logg/ (hvilke spillere e-posten foreslo)
@@ -38,10 +42,12 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
           UKE: ${{ inputs.uke }}
           PREVIEW: ${{ inputs.forhandsvisning }}
+          TEST: ${{ inputs.test }}
         run: |
           ARGS=()
           if [ -n "$UKE" ]; then ARGS+=(--uke "$UKE"); fi
           if [ "$PREVIEW" = "true" ]; then ARGS+=(--ut ut); else ARGS+=(--send); fi
+          if [ "$TEST" = "true" ]; then ARGS+=(--test); fi
           python ukeplan.py "${ARGS[@]}"
       - name: Last opp forhåndsvisning
         if: inputs.forhandsvisning
@@ -51,7 +57,7 @@ jobs:
           path: ut
           retention-days: 3
       - name: Lagre hvilke spillere som ble foreslått
-        if: "!inputs.forhandsvisning"
+        if: "!inputs.forhandsvisning && !inputs.test"
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

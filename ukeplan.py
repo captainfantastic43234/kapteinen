@@ -320,6 +320,7 @@ def main():
     ap.add_argument("--uke", help="mandagen i uka (ÅÅÅÅ-MM-DD); standard er denne uka")
     ap.add_argument("--ut", help="mappe for forhåndsvisning (sender ikke)")
     ap.add_argument("--send", action="store_true", help="send e-posten")
+    ap.add_argument("--test", action="store_true", help="merk e-posten [TEST] og lagre ingenting i logg/")
     a = ap.parse_args()
 
     now = datetime.now(OSLO)
@@ -366,9 +367,12 @@ def main():
         with open(os.path.join(outdir, "ukeplan.eml"), "wb") as fh:
             fh.write(bytes(msg))
         print("Forhåndsvisning:", os.path.join(outdir, "ukeplan.html"))
+    if a.test:
+        msg.replace_header("Subject", "[TEST] " + msg["Subject"])
     if a.send:
         send(msg)
         print("E-post sendt:", msg["Subject"])
+    if a.send and not a.test:
         # Bare kapteinsvalg som faktisk er sendt ut, lagres (brukes i oppsummeringene)
         os.makedirs(os.path.dirname(LOGG), exist_ok=True)
         with open(LOGG, "w", encoding="utf-8") as fh:

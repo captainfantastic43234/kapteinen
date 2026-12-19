@@ -303,14 +303,27 @@ def compose(week_start, posts, made_at, outdir, preview=False):
 
 
 def send(msg):
-    user, pw = os.environ.get("MAIL_USER", "").strip(), os.environ.get("MAIL_PASS", "").replace(" ", "")
+    user = os.environ.get("MAIL_USER", "").strip()
+    pw = re.sub(r"\s", "", os.environ.get("MAIL_PASS", ""))  # apppassordet vises med mellomrom hos Google
     if not user or not pw:
         sys.exit("MAIL_USER og MAIL_PASS mangler (GitHub-hemmeligheter)")
+    # Sjekk formatet uten å skrive ut verdiene (loggene er offentlige)
+    problems = []
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[A-Za-z]{2,}", user):
+        problems.append(f"MAIL_USER ser ikke ut som en e-postadresse ({len(user)} tegn)")
+    if not re.fullmatch(r"[a-z]{16}", pw):
+        problems.append(f"MAIL_PASS ser ikke ut som et apppassord på 16 små bokstaver ({len(pw)} tegn uten mellomrom)")
+    if problems:
+        sys.exit("\n".join(problems))
     msg["From"] = formataddr(("Kapteinen", user))
     msg["To"] = os.environ.get("MAIL_TO", "").strip() or user
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as s:
-        s.login(user, pw)
-        s.send_message(msg)
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as s:
+            s.login(user, pw)
+            s.send_message(msg)
+    except (smtplib.SMTPAuthenticationError, smtplib.SMTPServerDisconnected):
+        sys.exit("Gmail godtok ikke innloggingen. MAIL_USER må være hele Gmail-adressen, og MAIL_PASS må være "
+                 "et apppassord laget på den samme Google-kontoen.")
 
 
 # ---------- hovedprogram ----------

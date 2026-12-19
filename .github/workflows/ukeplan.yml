@@ -1,0 +1,59 @@
+name: Ukeplan på e-post
+
+on:
+  schedule:
+    - cron: "13 5 * * 1"   # mandag 05:13 UTC = ca. 06:15 norsk vintertid, 07:15 sommertid
+  workflow_dispatch:
+    inputs:
+      uke:
+        description: "Mandagen i uka (ÅÅÅÅ-MM-DD). Tom = denne uka"
+        required: false
+        default: ""
+      forhandsvisning:
+        description: "Bare lag forhåndsvisning, ikke send"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # for å lagre logg/ (hvilke spillere e-posten foreslo)
+
+concurrency:
+  group: ukeplan
+  cancel-in-progress: false
+
+jobs:
+  ukeplan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hent data og regn ut prognoser
+        run: python build.py
+      - name: Lag og send ukeplanen
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          UKE: ${{ inputs.uke }}
+          PREVIEW: ${{ inputs.forhandsvisning }}
+        run: |
+          ARGS=()
+          if [ -n "$UKE" ]; then ARGS+=(--uke "$UKE"); fi
+          if [ "$PREVIEW" = "true" ]; then ARGS+=(--ut ut); else ARGS+=(--send); fi
+          python ukeplan.py "${ARGS[@]}"
+      - name: Last opp forhåndsvisning
+        if: inputs.forhandsvisning
+        uses: actions/upload-artifact@v4
+        with:
+          name: ukeplan
+          path: ut
+          retention-days: 3
+      - name: Lagre hvilke spillere som ble foreslått
+        if: "!inputs.forhandsvisning"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logg
+          git diff --cached --quiet || { git commit -m "Logg innlegg fra ukeplanen"; git push; }
